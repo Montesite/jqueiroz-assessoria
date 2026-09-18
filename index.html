@@ -101,9 +101,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="assets/img/hero-bg.jpg" fetchpriority="high">
   <link rel="preload" as="image" href="assets/img/logo-hero.png" fetchpriority="high">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -225,118 +224,111 @@
 
     /* ===== HERO ===== */
     .hero {
-      position: relative; min-height: 100vh;
-      display: flex; align-items: center; padding-top: 76px;
-      background-image: url('assets/img/hero-bg.jpg');
-      background-size: cover; background-position: center top;
-      overflow: hidden;
+      position: relative; padding: 132px 0 0; overflow: hidden;
+      background: linear-gradient(125deg,
+        #fdf9f1 0%, #fbf5ea 20%, #f3ecdd 34%, #d9d6d9 46%,
+        #838ba8 58%, #223463 68%, var(--navy-900) 82%, #050c1a 100%);
     }
-    .hero::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg,
-        rgba(3,7,16,0.98) 0%,
-        rgba(6,14,29,0.97) 50%,
-        rgba(10,23,44,0.95) 100%);
-      z-index: 0;
-    }
-    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
-    .hero-aurora {
+    .hero-ring {
       position: absolute; z-index: 0; border-radius: 50%; pointer-events: none;
-      filter: blur(70px); opacity: 0.55; will-change: transform;
+      border: 1px solid rgba(201,164,90,0.35);
     }
-    .hero-aurora-1 {
-      width: 520px; height: 520px; top: -160px; right: -120px;
-      background: radial-gradient(circle, rgba(24,54,92,0.38), transparent 70%);
-      animation: auroraDrift1 16s ease-in-out infinite;
-    }
-    .hero-aurora-2 {
-      width: 420px; height: 420px; bottom: -140px; left: -100px;
-      background: radial-gradient(circle, rgba(12,28,52,0.50), transparent 70%);
-      animation: auroraDrift2 20s ease-in-out infinite;
-    }
-    @media (max-width: 768px) { .hero-aurora { opacity: 0.35; } }
+    .hero-ring-1 { width: 900px; height: 900px; right: -220px; top: -280px; }
+    .hero-ring-2 { width: 900px; height: 900px; right: -280px; top: -190px; border-color: rgba(201,164,90,0.22); }
+    .hero-ring-3 { width: 1000px; height: 1000px; right: -420px; bottom: -620px; border-color: rgba(201,164,90,0.18); }
+    @media (max-width: 900px) { .hero-ring { display: none; } }
 
-    .hero-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+    .hero-chart {
+      position: absolute; z-index: 0; right: -20px; top: 8%;
+      width: 42%; max-width: 520px; height: auto; opacity: 0.55;
+    }
+    @media (max-width: 1024px) { .hero-chart { display: none; } }
 
-    .hero-content { max-width: 700px; }
+    .hero-inner {
+      position: relative; z-index: 1; display: grid;
+      grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 40px;
+    }
+
+    .hero-content { max-width: 620px; }
 
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.22);
-      color: rgba(255,255,255,0.88); padding: 6px 16px; border-radius: 50px;
-      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; margin-bottom: 20px;
+      background: rgba(255,255,255,0.35); border: 1px solid rgba(201,164,90,0.45);
+      color: var(--navy-900); padding: 9px 20px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+      margin-bottom: 26px;
     }
 
     .hero h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(2.2rem, 4.6vw, 3.5rem);
-      font-weight: 900; color: var(--white); line-height: 1.15; margin-bottom: 14px;
+      font-family: 'Source Serif 4', serif;
+      font-size: clamp(2rem, 3.6vw, 3.4rem);
+      font-weight: 600; color: var(--navy-900); line-height: 1.18;
+      letter-spacing: -0.01em;
     }
-    .hero h1 span { display: block; color: var(--gold-light); }
+    .hero h1 span { display: block; color: var(--gold-dark); }
 
-    .hero-slogan {
-      display: inline-block;
-      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.03em;
-      text-transform: uppercase; color: var(--white);
-      background: rgba(59,91,219,0.55); border-radius: 4px;
-      padding: 3px 8px; margin-bottom: 20px;
-    }
+    .hero-divider { width: 72px; height: 2px; background: var(--gold); margin: 28px 0 24px; }
 
-    .hero h2 {
-      font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 400;
-      color: rgba(255,255,255,0.82); margin-bottom: 18px; max-width: 560px;
+    .hero-lead {
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem); font-weight: 400; line-height: 1.7;
+      color: var(--navy-700); max-width: 540px; margin-bottom: 36px;
     }
 
-    .hero-lead-secondary {
-      font-size: clamp(0.9rem, 1.7vw, 1rem); font-weight: 400;
-      color: rgba(255,255,255,0.68); margin-bottom: 36px; max-width: 560px;
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 18px; }
+
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 14px;
+      border-radius: 10px; padding: 14px 22px;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
     }
+    .hero-cta-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .hero-cta-text { display: flex; flex-direction: column; text-align: left; }
+    .hero-cta-text strong { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+    .hero-cta-text small  { font-size: 0.82rem; font-weight: 400; margin-top: 2px; }
 
-    .hero-visual { flex-shrink: 0; }
-    .hero-visual img { display: block; width: 520px; max-width: 100%; height: auto; }
+    .hero-cta-primary {
+      background: linear-gradient(140deg, var(--gold-light), var(--gold) 55%, var(--gold-dark));
+      color: var(--navy-900); box-shadow: 0 10px 26px rgba(156,123,61,0.32);
+    }
+    .hero-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(156,123,61,0.4); }
+    .hero-cta-primary .hero-cta-text small { color: rgba(18,41,74,0.72); }
 
+    .hero-cta-secondary {
+      background: rgba(255,255,255,0.55); border: 1px solid rgba(201,164,90,0.35);
+      color: var(--navy-900);
+    }
+    .hero-cta-secondary:hover { background: rgba(255,255,255,0.8); transform: translateY(-2px); }
+    .hero-cta-secondary .hero-cta-text small { color: var(--navy-700); }
+
+    .hero-visual { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .hero-visual img { display: block; width: 380px; max-width: 100%; height: auto; }
+
+    @media (max-width: 1200px) { .hero-visual img { width: 300px; } }
     @media (max-width: 1024px) {
-      .hero-visual img { width: 400px; }
-    }
-    @media (max-width: 900px) {
-      .hero-visual { display: none; }
-    }
-
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--gold); color: var(--navy-900);
-      padding: 14px 28px; border-radius: 10px;
-      font-weight: 700; font-size: 1rem;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.10); color: var(--white);
-      padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 1rem;
-      border: 1.5px solid rgba(255,255,255,0.45);
-      transition: background 0.2s, border-color 0.2s, transform 0.15s;
-    }
-    .btn-outline:hover {
-      background: rgba(255,255,255,0.20); border-color: rgba(255,255,255,0.75);
-      transform: translateY(-2px);
+      .hero-inner   { grid-template-columns: 1fr; }
+      .hero-visual  { display: none; }
     }
 
     .hero-stats {
-      display: flex; flex-wrap: wrap; gap: 28px; margin-top: 52px;
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 16px; backdrop-filter: blur(6px);
+      margin: 56px 0 64px; padding: 28px 8px;
+      box-shadow: 0 14px 40px rgba(20,30,55,0.10);
     }
-    .stat-item { display: flex; flex-direction: column; }
-    .stat-num {
-      font-family: 'Montserrat', sans-serif; font-size: 2.2rem;
-      font-weight: 900; color: var(--white); line-height: 1;
+    .stat-item {
+      display: flex; align-items: center; gap: 16px; padding: 0 22px;
+      border-left: 1px solid rgba(18,41,74,0.12);
     }
-    .stat-num span { color: var(--gold-light); }
-    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 4px; max-width: 120px; }
+    .stat-item:first-child { border-left: none; }
+    .stat-icon { flex-shrink: 0; color: var(--gold-dark); }
+    .stat-icon svg { display: block; }
+    .stat-text { font-size: 0.9rem; color: var(--navy-700); line-height: 1.5; font-weight: 400; }
+    .stat-num { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--navy-900); }
+    .stat-num span { color: var(--gold-dark); }
+    .stat-tag { font-weight: 600; letter-spacing: 0.02em; color: var(--navy-900); }
 
     /* ===== SEÇÕES ===== */
     section { padding: 88px 0; }
@@ -387,7 +379,7 @@
 
     /* ===== SOBRE ===== */
     .sobre { background: var(--white); }
-    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
 
     .sobre-img-wrap { position: relative; border-radius: 20px; overflow: hidden; }
     .sobre-img-wrap img { width: 100%; height: 480px; object-fit: cover; display: block; }
@@ -797,8 +789,6 @@
     @keyframes heroFadeLeft { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
     @keyframes gradientFlow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
     @keyframes floatY       { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-    @keyframes auroraDrift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-30px,30px) scale(1.08); } }
-    @keyframes auroraDrift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(25px,-25px) scale(1.1); } }
 
     nav a.nav-active { color: var(--gold-light) !important; }
     .mobile-nav a.nav-active { color: var(--navy-800) !important; background: rgba(18,41,74,0.06); }
@@ -815,9 +805,8 @@
 
     .hero-badge         { animation: heroFadeLeft 0.75s cubic-bezier(0.22,1,0.36,1) 0.20s both; }
     .hero-content h1    { animation: heroFadeUp   0.80s cubic-bezier(0.22,1,0.36,1) 0.38s both; }
-    .hero-slogan        { animation: heroFadeUp   0.80s cubic-bezier(0.22,1,0.36,1) 0.50s both; }
-    .hero-content h2    { animation: heroFadeUp   0.80s cubic-bezier(0.22,1,0.36,1) 0.62s both; }
-    .hero-lead-secondary { animation: heroFadeUp  0.80s cubic-bezier(0.22,1,0.36,1) 0.70s both; }
+    .hero-divider       { animation: heroFadeUp   0.80s cubic-bezier(0.22,1,0.36,1) 0.52s both; }
+    .hero-lead          { animation: heroFadeUp   0.80s cubic-bezier(0.22,1,0.36,1) 0.62s both; }
     .hero-actions       { animation: heroFadeUp   0.80s cubic-bezier(0.22,1,0.36,1) 0.76s both; }
     .hero-stats         { animation: heroFadeUp   0.80s cubic-bezier(0.22,1,0.36,1) 0.90s both; }
     .hero-visual        { animation: heroFadeUp   0.90s cubic-bezier(0.22,1,0.36,1) 0.30s both; }
@@ -847,6 +836,38 @@
     .delay-5 { transition-delay: 0.40s !important; }
 
     /* ===== RESPONSIVIDADE ===== */
+    @media (max-width: 1440px), (max-height: 820px) {
+      section           { padding: 68px 0; }
+
+      .hero             { padding-top: 112px; }
+      .hero-stats       { margin: 40px 0 48px; }
+
+      .sobre-grid       { gap: 48px; }
+      .sobre-img-wrap img { height: 400px; }
+      .mvv-grid         { gap: 10px; margin-top: 20px; }
+      .mvv-card         { padding: 16px; }
+    }
+
+    /* Notebooks HD (ex.: 1366x768) — hero preenche a tela inteira, conteúdo centralizado, sem rolagem.
+       Compactado com folga extra: a altura útil real do navegador (descontando barra de
+       endereço/abas/favoritos e a barra de tarefas do SO) fica bem abaixo dos 768px nominais do monitor. */
+    @media (min-width: 1025px) and (max-height: 800px) {
+      .hero               { min-height: 100vh; box-sizing: border-box; display: flex; align-items: center; padding: 56px 0 16px; }
+      .hero-badge         { padding: 6px 16px; font-size: 0.78rem; margin-bottom: 14px; }
+      .hero h1            { font-size: clamp(1.5rem, 2.3vw, 2.15rem); line-height: 1.16; }
+      .hero-divider       { margin: 16px 0 14px; }
+      .hero-lead          { font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px; }
+      .hero-actions       { gap: 12px; }
+      .hero-cta           { padding: 10px 16px; gap: 10px; }
+      .hero-cta-text strong { font-size: 0.9rem; }
+      .hero-cta-text small   { font-size: 0.75rem; }
+      .hero-visual img    { width: 310px; }
+      .hero-stats         { margin: 22px 0 0; padding: 16px 8px; }
+      .stat-item          { padding: 0 14px; gap: 10px; }
+      .stat-icon svg      { width: 22px; height: 22px; }
+      .stat-text          { font-size: 0.78rem; line-height: 1.35; }
+    }
+
     @media (max-width: 1024px) {
       section           { padding: 72px 0; }
       .sobre-grid       { grid-template-columns: 1fr; gap: 40px; }
@@ -863,19 +884,18 @@
       nav               { display: none; }
       .menu-toggle      { display: flex; }
       .hero-content     { max-width: 100%; }
-      .hero-stats       { gap: 20px; }
     }
 
     @media (max-width: 768px) {
       section           { padding: 56px 0; }
       .numbers-bar      { padding: 40px 0; }
 
-      .hero             { min-height: 92vh; padding: 104px 0 60px; align-items: flex-start; }
-      .hero h2          { font-size: 1rem; margin-bottom: 28px; }
+      .hero             { padding-top: 96px; }
+      .hero-lead        { font-size: 0.95rem; margin-bottom: 28px; }
       .hero-actions     { gap: 12px; }
-      .hero-stats       { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
-      .stat-num         { font-size: 1.8rem; }
-      .stat-label       { font-size: 0.74rem; }
+      .hero-stats       { grid-template-columns: 1fr 1fr; gap: 20px 12px; margin: 32px 0 40px; padding: 22px 16px; }
+      .stat-item        { border-left: none; padding: 0; }
+      .stat-text        { font-size: 0.84rem; }
 
       .sobre-img-wrap img { height: 300px; object-position: center 12%; }
       .mvv-grid         { grid-template-columns: 1fr; gap: 12px; }
@@ -906,9 +926,6 @@
       .section-header   { margin-bottom: 36px; }
       .section-subtitle { font-size: 0.95rem; }
 
-      .hero-stats       { grid-template-columns: 1fr 1fr; gap: 14px; }
-      .stat-num         { font-size: 1.6rem; }
-
       .servicos-grid    { grid-template-columns: 1fr; }
       .diff-grid        { grid-template-columns: 1fr; }
 
@@ -926,15 +943,13 @@
       .logo-link img    { height: 42px; }
       .mobile-nav       { top: 66px; padding: 12px 16px 20px; }
 
-      .hero             { padding-top: 66px; min-height: 88vh; }
+      .hero             { padding-top: 82px; }
       .hero h1          { font-size: clamp(1.7rem, 8.5vw, 2.3rem); }
-      .hero h2          { font-size: 0.875rem; margin-bottom: 24px; }
+      .hero-lead        { font-size: 0.9rem; margin-bottom: 24px; }
       .hero-actions     { flex-direction: column; gap: 10px; }
-      .btn-primary,
-      .btn-outline      { justify-content: center; width: 100%; padding: 13px 24px; }
-      .hero-stats       { gap: 12px; margin-top: 24px; }
-      .stat-num         { font-size: 1.4rem; }
-      .stat-label       { font-size: 0.68rem; max-width: 100px; }
+      .hero-cta         { justify-content: center; width: 100%; padding: 13px 20px; }
+      .hero-stats       { grid-template-columns: 1fr; gap: 14px; margin: 20px 0 32px; padding: 20px 18px; }
+      .stat-item        { border-left: none; padding: 0; }
 
       .sobre-img-wrap img  { height: 220px; }
       .mvv-card         { padding: 16px; }
@@ -978,12 +993,8 @@
       .container        { padding: 0 14px; }
       .hero-badge       { display: none; }
       .hero h1          { font-size: 1.5rem; }
-      .hero h2          { font-size: 0.82rem; }
-      .btn-primary,
-      .btn-outline      { font-size: 0.875rem; padding: 12px 18px; }
-      .hero-stats       { gap: 10px; }
-      .stat-num         { font-size: 1.25rem; }
-      .stat-label       { font-size: 0.63rem; max-width: 85px; }
+      .hero-cta-text strong { font-size: 0.92rem; }
+      .hero-cta         { padding: 12px 18px; }
       .number-val       { font-size: 1.75rem; }
       .numbers-grid     { gap: 12px; }
       .section-title    { font-size: 1.5rem; }
@@ -994,9 +1005,9 @@
     }
 
     @media (max-width: 768px) and (orientation: landscape) {
-      .hero             { min-height: 100vh; padding: 84px 0 40px; }
+      .hero             { padding-top: 92px; }
       .hero h1          { font-size: clamp(1.5rem, 5vw, 2rem); }
-      .hero-stats       { margin-top: 16px; }
+      .hero-stats       { margin: 20px 0 28px; }
     }
   </style>
 </head>
@@ -1037,96 +1048,82 @@
 
   <!-- HERO -->
   <section class="hero" id="inicio" aria-label="Início">
-    <div class="hero-aurora hero-aurora-1" aria-hidden="true"></div>
-    <div class="hero-aurora hero-aurora-2" aria-hidden="true"></div>
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-ring hero-ring-1" aria-hidden="true"></div>
+    <div class="hero-ring hero-ring-2" aria-hidden="true"></div>
+    <div class="hero-ring hero-ring-3" aria-hidden="true"></div>
+    <svg class="hero-chart" viewBox="0 0 620 620" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="heroBarGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity=".03"/>
+        </linearGradient>
+      </defs>
+      <rect x="140" y="430" width="48" height="150" fill="url(#heroBarGrad)"/>
+      <rect x="228" y="360" width="48" height="220" fill="url(#heroBarGrad)"/>
+      <rect x="316" y="284" width="48" height="296" fill="url(#heroBarGrad)"/>
+      <rect x="404" y="196" width="48" height="384" fill="url(#heroBarGrad)"/>
+      <rect x="492" y="112" width="48" height="468" fill="url(#heroBarGrad)"/>
+      <path d="M150 470 C 250 440, 300 350, 360 300 S 470 190, 548 92" stroke="#d9b25f" stroke-width="2.4" stroke-opacity=".85"/>
+      <path d="M528 96 L552 82 L548 110" stroke="#d9b25f" stroke-width="2.4" stroke-opacity=".85" stroke-linejoin="round" fill="#d9b25f" fill-opacity=".6"/>
+      <circle cx="150" cy="470" r="6" fill="#d9b25f" fill-opacity=".75"/>
+      <circle cx="252" cy="410" r="6" fill="#d9b25f" fill-opacity=".75"/>
+      <circle cx="360" cy="300" r="6" fill="#d9b25f" fill-opacity=".75"/>
+      <circle cx="462" cy="196" r="6" fill="#d9b25f" fill-opacity=".75"/>
+    </svg>
     <div class="container">
       <div class="hero-inner">
       <div class="hero-content">
         <div class="hero-badge">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 2 5 5.5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.5-3-7-7-7z"/><circle cx="12" cy="9" r="2"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
           Manaus/AM — Consultoria empresarial
         </div>
-        <h1>J Queiroz <span>Consultoria Empresarial</span></h1>
-        <p class="hero-slogan">Clareza para decidir. Segurança para crescer.</p>
-        <h2>"Ajudamos empresários a construir empresas mais organizadas, lucrativas e preparadas para crescer, utilizando contabilidade, gestão financeira, planejamento tributário, indicadores e processos como ferramentas para gerar resultados."</h2>
-        <p class="hero-lead-secondary">Mais do que cumprir obrigações, trabalhamos para gerar crescimento, segurança e resultados que contribuam para o sucesso dos nossos clientes.</p>
+        <h1>Consultoria Empresarial<br><span>para quem deseja crescer com estratégia.</span></h1>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <p class="hero-lead">Transformamos empresários em gestores mais preparados, utilizando a contabilidade como ferramenta para gerar organização, crescimento e resultados.</p>
         <div class="hero-actions">
-          <a href="https://wa.me/55" class="btn-primary" aria-label="Fale conosco via WhatsApp" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            Falar no WhatsApp
+          <a href="https://wa.me/5592992118577" class="hero-cta hero-cta-primary" aria-label="Agendar diagnóstico via WhatsApp" target="_blank" rel="noopener noreferrer">
+            <span class="hero-cta-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><rect x="6.5" y="13" width="3" height="3"/><rect x="12" y="13" width="3" height="3"/></svg></span>
+            <span class="hero-cta-text"><strong>Agendar diagnóstico</strong><small>Conversa estratégica</small></span>
           </a>
-          <a href="#servicos" class="btn-outline" aria-label="Ver nossos serviços">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-            Nossos serviços
+          <a href="#servicos" class="hero-cta hero-cta-secondary" aria-label="Conheça nossas soluções">
+            <span class="hero-cta-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 2.6A9 9 0 0 1 21.4 10H14z"/></svg></span>
+            <span class="hero-cta-text"><strong>Conheça nossas soluções</strong><small>Serviços para sua empresa</small></span>
           </a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-num">9<span>+</span></div>
-            <div class="stat-label">Anos de experiência</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">3<span>+</span></div>
-            <div class="stat-label">Especialistas à disposição</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num">10<span>+</span></div>
-            <div class="stat-label">Segmentos atendidos</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num"><span>AM</span></div>
-            <div class="stat-label">Atendimento em todo o Amazonas</div>
-          </div>
         </div>
       </div>
       <div class="hero-visual">
-        <img src="assets/img/logo-hero.png" alt="J Queiroz Consultoria Empresarial — Logo" width="520" height="520" fetchpriority="high">
+        <img src="assets/img/logo-hero.png" alt="J Queiroz Consultoria Empresarial — Logo" width="320" height="320" fetchpriority="high">
       </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.3c3 .2 5 1.9 5 4.7"/></svg></span>
+          <div class="stat-text"><span class="stat-num">9<span>+</span></span> <span class="stat-tag">Anos</span><br>de experiência no mercado</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 3.5l2.6 5.6 6 .7-4.4 4.2 1.2 6L12 17.1 6.6 20l1.2-6L3.4 9.8l6-.7z"/></svg></span>
+          <div class="stat-text"><span class="stat-num">3<span>+</span></span> <span class="stat-tag">Especialistas</span><br>à disposição da sua empresa</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 2.6A9 9 0 0 1 21.4 10H14z"/></svg></span>
+          <div class="stat-text"><span class="stat-num">10<span>+</span></span> <span class="stat-tag">Segmentos</span><br>atendidos em todo o Amazonas</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 10.5l3-2.5 4 .8 3-1 3 1 4-.8 3 2.5"/><path d="M9 8.8l-3 3.4a1.5 1.5 0 0 0 2.1 2.1l1.4-1.3 2.2 2.1a1.4 1.4 0 0 0 2-2 1.4 1.4 0 0 0 2 0 1.4 1.4 0 0 0 0-2l-3.6-3.5"/><path d="M19 8.8v6.4M5 8.8v6.4"/></svg></span>
+          <div class="stat-text"><span class="stat-tag">Atendimento</span><br>próximo, estratégico e personalizado</div>
+        </div>
       </div>
     </div>
   </section>
-
-  <!-- NÚMEROS -->
-  <div class="numbers-bar" aria-label="Números da empresa">
-    <div class="container">
-      <div class="numbers-grid">
-        <div class="number-item">
-          <div class="number-val">9<span>+</span></div>
-          <div class="number-label">Anos de experiência</div>
-        </div>
-        <div class="number-item">
-          <div class="number-val">2023<span></span></div>
-          <div class="number-label">Escritório próprio</div>
-        </div>
-        <div class="number-item">
-          <div class="number-val">10<span>+</span></div>
-          <div class="number-label">Serviços especializados</div>
-        </div>
-        <div class="number-item">
-          <div class="number-val">100<span>%</span></div>
-          <div class="number-label">Ética e compromisso</div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- SOBRE -->
   <section class="sobre" id="sobre" aria-labelledby="sobre-title">
     <div class="container">
       <div class="sobre-grid">
-        <div class="sobre-img-wrap">
-          <img src="assets/img/sobre-ceo.jpg" alt="Janice Queiroz, contadora e CEO da J Queiroz Assessoria Contábil" loading="lazy">
-        </div>
-        <div class="sobre-text">
-          <span class="section-tag">Quem somos</span>
-          <h2 class="section-title" id="sobre-title">Conheça nossa <span>contadora CEO</span></h2>
-          <p class="section-subtitle">
-            Com uma trajetória profissional iniciada aos 16 anos, Janice Queiroz construiu uma carreira sólida baseada em conhecimento, dedicação e compromisso com resultados. Contadora e gestora financeira, une expertise técnica a uma visão estratégica voltada para o crescimento sustentável das empresas.
-          </p>
-          <p class="section-subtitle" style="margin-top:14px;">
-            Sua formação inclui MBA em Gestão Tributária, MBA em Consultoria Financeira, Controladoria, Compliance e Reestruturação de Negócios, além de especialização em Reforma Tributária. Em 2017 iniciou seus primeiros projetos independentes e, desde 2023, está à frente do próprio negócio, com matriz em <strong>Manaus/AM</strong> e atendimento personalizado a empresas de todo o Brasil, com o propósito de descomplicar a gestão empresarial e transformar a contabilidade em uma ferramenta estratégica para geração de resultados.
-          </p>
+        <div class="sobre-media">
+          <div class="sobre-img-wrap">
+            <img src="assets/img/sobre-ceo.jpg" alt="Janice Queiroz, contadora e CEO da J Queiroz Assessoria Contábil" loading="lazy">
+          </div>
           <div class="mvv-grid">
             <div class="mvv-card">
               <h4>Missão</h4>
@@ -1137,6 +1134,16 @@
               <p>Ser reconhecida nacionalmente por transformar empresários em gestores mais preparados, por meio da educação, da consultoria e da inteligência contábil.</p>
             </div>
           </div>
+        </div>
+        <div class="sobre-text">
+          <span class="section-tag">Quem somos</span>
+          <h2 class="section-title" id="sobre-title">Conheça nossa <span>contadora CEO</span></h2>
+          <p class="section-subtitle">
+            Com uma trajetória profissional iniciada aos 16 anos, Janice Queiroz construiu uma carreira sólida baseada em conhecimento, dedicação e compromisso com resultados. Contadora e gestora financeira, une expertise técnica a uma visão estratégica voltada para o crescimento sustentável das empresas.
+          </p>
+          <p class="section-subtitle" style="margin-top:14px;">
+            Sua formação inclui MBA em Gestão Tributária, MBA em Consultoria Financeira, Controladoria, Compliance e Reestruturação de Negócios, além de especialização em Reforma Tributária. Em 2017 iniciou seus primeiros projetos independentes e, desde 2023, está à frente do próprio negócio, com matriz em <strong>Manaus/AM</strong> e atendimento personalizado a empresas de todo o Brasil, com o propósito de descomplicar a gestão empresarial e transformar a contabilidade em uma ferramenta estratégica para geração de resultados.
+          </p>
         </div>
       </div>
     </div>
@@ -1333,7 +1340,7 @@
             <strong>Para quem é</strong>
             <span>Empresas que buscam conformidade fiscal e contábil com atendimento próximo.</span>
           </div>
-          <a href="https://wa.me/55?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20JQ%20Jornada%20Essencial%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="plano-cta" target="_blank" rel="noopener noreferrer" aria-label="Solicitar informações sobre o JQ Jornada Essencial via WhatsApp">
+          <a href="https://wa.me/5592992118577?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20JQ%20Jornada%20Essencial%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="plano-cta" target="_blank" rel="noopener noreferrer" aria-label="Solicitar informações sobre o JQ Jornada Essencial via WhatsApp">
             <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347" fill="currentColor" stroke="none"/><path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             Quero esse plano
           </a>
@@ -1360,7 +1367,7 @@
             <strong>Para quem é</strong>
             <span>Empresárias que querem entender melhor os números antes de tomar decisões.</span>
           </div>
-          <a href="https://wa.me/55?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20JQ%20Jornada%20Gest%C3%A3o%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="plano-cta" target="_blank" rel="noopener noreferrer" aria-label="Solicitar informações sobre o JQ Jornada Gestão via WhatsApp">
+          <a href="https://wa.me/5592992118577?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20JQ%20Jornada%20Gest%C3%A3o%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="plano-cta" target="_blank" rel="noopener noreferrer" aria-label="Solicitar informações sobre o JQ Jornada Gestão via WhatsApp">
             <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347" fill="currentColor" stroke="none"/><path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             Quero esse plano
           </a>
@@ -1387,7 +1394,7 @@
             <strong>Para quem é</strong>
             <span>Empresas em fase de expansão que desejam uma contabilidade consultiva e apoio estratégico.</span>
           </div>
-          <a href="https://wa.me/55?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20JQ%20Jornada%20Estrat%C3%A9gica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="plano-cta" target="_blank" rel="noopener noreferrer" aria-label="Solicitar informações sobre o JQ Jornada Estratégica via WhatsApp">
+          <a href="https://wa.me/5592992118577?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20JQ%20Jornada%20Estrat%C3%A9gica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." class="plano-cta" target="_blank" rel="noopener noreferrer" aria-label="Solicitar informações sobre o JQ Jornada Estratégica via WhatsApp">
             <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347" fill="currentColor" stroke="none"/><path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             Quero esse plano
           </a>
@@ -1569,7 +1576,7 @@
               </div>
               <div class="contato-item-text">
                 <strong>WhatsApp</strong>
-                <span><a href="https://wa.me/55" target="_blank" rel="noopener noreferrer" style="color:inherit;">Falar com a J Queiroz</a></span>
+                <span><a href="https://wa.me/5592992118577" target="_blank" rel="noopener noreferrer" style="color:inherit;">Falar com a J Queiroz</a></span>
               </div>
             </div>
             <div class="contato-item">
@@ -1673,7 +1680,7 @@
             <a href="https://www.facebook.com/jqueirozassessoria" target="_blank" rel="noopener" aria-label="Facebook J Queiroz Assessoria Contábil">
               <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
             </a>
-            <a href="https://wa.me/55" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp J Queiroz Assessoria Contábil">
+            <a href="https://wa.me/5592992118577" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp J Queiroz Assessoria Contábil">
               <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="currentColor" stroke="none"/></svg>
             </a>
           </div>
@@ -1732,7 +1739,7 @@
   </footer>
 
   <!-- WHATSAPP FLUTUANTE -->
-  <a href="https://wa.me/55" class="wa-float" aria-label="Falar no WhatsApp" target="_blank" rel="noopener noreferrer">
+  <a href="https://wa.me/5592992118577" class="wa-float" aria-label="Falar no WhatsApp" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
@@ -1809,49 +1816,8 @@
       if (email)   msg += `*E-mail:* ${email}\n`;
       if (servico) msg += `*Serviço:* ${labels[servico] || servico}\n`;
       if (mensagem) msg += `\n*Mensagem:* ${mensagem}`;
-      window.open(`https://wa.me/55?text=${encodeURIComponent(msg)}`, '_blank');
+      window.open(`https://wa.me/5592992118577?text=${encodeURIComponent(msg)}`, '_blank');
     });
-
-    // Partículas hero
-    (function() {
-      const canvas = document.getElementById('hero-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      function resize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-      const COLORS = ['201,164,90','255,255,255','150,170,200'];
-      function P() { this.init(true); }
-      P.prototype.init = function(s) {
-        this.x = Math.random() * canvas.width;
-        this.y = s ? Math.random() * canvas.height : canvas.height + 10;
-        this.r = Math.random() * 2 + 0.5;
-        this.speed = Math.random() * 0.4 + 0.15;
-        this.alpha = 0; this.maxAlpha = Math.random() * 0.3 + 0.06;
-        this.life = 0; this.maxLife = (canvas.height / this.speed) * 0.85;
-        this.drift = (Math.random() - 0.5) * 0.2;
-        this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
-      };
-      P.prototype.update = function() {
-        this.y -= this.speed; this.x += this.drift; this.life++;
-        const t = this.life / this.maxLife;
-        this.alpha = t < 0.12 ? this.maxAlpha * (t / 0.12)
-                   : t < 0.75 ? this.maxAlpha
-                   : this.maxAlpha * (1 - (t - 0.75) / 0.25);
-        if (this.life >= this.maxLife) this.init(false);
-      };
-      P.prototype.draw = function() {
-        ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${this.color},${Math.max(0, this.alpha)})`; ctx.fill();
-      };
-      const particles = Array.from({length: 45}, () => new P());
-      function loop() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => { p.update(); p.draw(); });
-        requestAnimationFrame(loop);
-      }
-      loop();
-    })();
 
     // Count-up
     function countUp(el) {
@@ -1876,7 +1842,7 @@
     const revealConfig = [
       { sel: '.section-header',      dir: 'up' },
       { sel: '.numbers-grid',        dir: 'up' },
-      { sel: '.sobre-img-wrap',      dir: 'left' },
+      { sel: '.sobre-media',         dir: 'left' },
       { sel: '.sobre-text',          dir: 'right' },
       { sel: '.mvv-card',            dir: 'up',   stagger: true },
       { sel: '.servico-card',        dir: 'up',   stagger: true },
@@ -1908,22 +1874,6 @@
     }, { threshold: 0.5 });
     document.querySelectorAll('.section-title').forEach(el => titleObs.observe(el));
 
-    // Typewriter no hero h2
-    (function() {
-      const h2 = document.querySelector('.hero h2');
-      if (!h2) return;
-      const text = h2.textContent.trim();
-      h2.textContent = '';
-      h2.style.animation = 'none';
-      h2.style.opacity = '1';
-      h2.style.transform = 'none';
-      let i = 0;
-      function type() {
-        if (i < text.length) { h2.textContent += text[i++]; setTimeout(type, 13); }
-      }
-      setTimeout(type, 1300);
-    })();
-
     // 3D tilt nos cards (somente desktop/mouse)
     var hasTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
     if (!hasTouch) document.querySelectorAll('.servico-card, .diff-card').forEach(card => {
@@ -1941,7 +1891,7 @@
     });
 
     // Ripple nos botões
-    document.querySelectorAll('.btn-primary, .btn-outline, .btn-submit, .btn-nav').forEach(btn => {
+    document.querySelectorAll('.hero-cta, .btn-submit, .btn-nav').forEach(btn => {
       btn.classList.add('btn-ripple');
       btn.addEventListener('click', function(e) {
         const r = btn.getBoundingClientRect();
